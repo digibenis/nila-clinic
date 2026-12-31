@@ -1,0 +1,79 @@
+name: Import Nila clinic site files
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download site files from public preview
+        run: |
+          set -euo pipefail
+          BASE="https://nila-clinic-d2jj9q-preview.freebuff.site"
+          FILES="index.html
+404.html
+about.html
+gallery.html
+faq.html
+blog.html
+contact.html
+robots.txt
+sitemap.xml
+css/styles.css
+js/main.js
+assets/img/favicon.svg
+assets/img/hero.jpg
+assets/img/hair.jpg
+assets/img/botox.jpg
+assets/img/brow-lift.jpg
+assets/img/eyebrow.jpg
+assets/img/laser.jpg
+assets/img/microneedling.jpg
+assets/img/filler.jpg
+assets/img/fat.jpg
+assets/img/clinic.jpg
+assets/img/clinic-room.jpg
+assets/img/doctor.jpg
+assets/img/blog-1.jpg
+assets/img/blog-2.jpg
+assets/img/blog-3.jpg
+assets/img/blog-4.jpg
+assets/img/gallery-1.jpg
+assets/img/gallery-2.jpg
+assets/img/gallery-3.jpg
+assets/img/gallery-4.jpg
+assets/fonts/Vazirmatn-Regular.woff2
+assets/fonts/Vazirmatn-Medium.woff2
+assets/fonts/Vazirmatn-SemiBold.woff2
+assets/fonts/Vazirmatn-Bold.woff2
+assets/fonts/Vazirmatn-ExtraBold.woff2
+assets/fonts/OFL.txt
+services/eyebrow.html
+services/hair.html
+services/brow-lift.html
+services/botox.html
+services/microneedling.html
+services/laser.html
+services/fat-filler.html
+blog/eyebrow-care.html
+blog/hair-loss.html
+blog/botox-vs-mesotherapy.html
+blog/laser-aftercare.html"
+          for f in $FILES; do
+            mkdir -p "$(dirname "$f")"
+            curl -fsSL --retry 4 --retry-delay 2 -o "$f" "$BASE/$f"
+          done
+          touch .nojekyll
+          wc -c index.html assets/img/hero.jpg
+      - name: Commit and push
+        run: |
+          git config user.name "digibenis"
+          git config user.email "133406697+digibenis@users.noreply.github.com"
+          git add -A
+          git commit -m "Add Nila clinic pages, styles, scripts, images and fonts"
+          git push
